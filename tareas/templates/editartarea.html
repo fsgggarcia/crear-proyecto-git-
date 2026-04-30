@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="container">
+    <form method="POST">
+      {% csrf_token %}
+      <div class="mb-3 row">
+        <label for="inputName" class="col-4 col-form-label">nombre</label>
+        <div class="col-8">
+          <input type="text" class="form-control" name="nombre" id="inputName" placeholder="nombre" value="{{ tarea.nombre }}" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="" class="form-label">descripcion</label>
+        <textarea class="form-control" name="descripcion" id="" rows="3">{{ tarea.descripcion }}</textarea>
+      </div>
+
+      <div class="mb-3">
+        <label for="" class="form-label">fecha</label>
+        <input type="date" class="form-control" name="fecha" placeholder="" value="{{ tarea.fecha|date:'Y-m-d' }}" />
+      </div>
+
+      <div class="mb-3 row">
+        <div class="offset-sm-4 col-sm-8">
+          <button type="submit" class="btn btn-primary">Editar</button>
+        </div>
+      </div>
+    </form>
+
+    <form action="{% url 'eliminartarea' tarea.id %}" method="POST">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Eliminar</button>
+    </form>
+  </div>
+{% endblock %}
